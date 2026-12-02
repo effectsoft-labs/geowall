@@ -1,0 +1,61 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh tests/integration.sh tools/*.sh
+      - run: pipx run pyflakes geowall tests tools bin/geowall
+
+  # The oldest Python GeoWall supports: unit tests, and every file must parse.
+  python37:
+    name: unit tests (python 3.7)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          docker run --rm -v "$PWD:/src:ro" -w /src -e PYTHONDONTWRITEBYTECODE=1 python:3.7-slim
+          sh -c 'python -m unittest discover -s tests -t . &&
+          python -c "import ast, glob; [ast.parse(open(f).read(), f) for f in
+          glob.glob(\"geowall/*.py\") + glob.glob(\"tools/*.py\") + glob.glob(\"tests/*.py\") + [\"bin/geowall\"]]"'
+
+  # Supported releases: unit tests + end-to-end test on real iptables/ipset/ufw.
+  integration:
+    name: integration (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:22.04", "ubuntu:24.04", "ubuntu:26.04", "debian:12", "debian:13"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          docker run --rm --cap-add NET_ADMIN -v "$PWD:/src:ro" ${{ matrix.image }}
+          bash /src/tests/integration.sh
+
+  # End-of-life releases: best effort. Debian 10/11 install from archive.debian.org,
+  # which can be flaky, so failures here are reported but never fail the build.
+  integration-legacy:
+    name: integration best-effort (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:20.04", "debian:10", "debian:11"]
+    steps:
+      - uses: actions/checkout@v4
+      # Ubuntu 20.04 defaults to iptables-legacy, whose kernel tables a container can't
+      # load and the runner's nftables-based host never does.
+      - run: sudo modprobe -a ip_tables iptable_filter ip6_tables ip6table_filter
+      - run: >
+          docker run --rm --cap-add NET_ADMIN -v "$PWD:/src:ro" ${{ matrix.image }}
+          bash /src/tests/integration.sh

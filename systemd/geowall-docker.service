@@ -1,0 +1,13 @@
+[Unit]
+Description=GeoWall: hook Docker's DOCKER-USER chain
+Documentation=https://github.com/effectsoft-labs/geowall
+After=docker.service geowall.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/geowall hooks
+
+[Install]
+WantedBy=docker.service

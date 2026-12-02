@@ -1,0 +1,13 @@
+[Unit]
+Description=GeoWall: refresh the country IP lists
+Documentation=https://github.com/effectsoft-labs/geowall
+Wants=network-online.target
+After=network-online.target geowall.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/geowall update
+# Downloads have their own limits; this is the backstop for anything else.
+TimeoutStartSec=30min
+# If memory runs out, kill this rather than a service that matters more.
+OOMScoreAdjust=500

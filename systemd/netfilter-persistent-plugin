@@ -1,0 +1,17 @@
+#!/bin/sh
+# GeoWall's netfilter-persistent plugin, installed by GeoWall's install.sh as
+# /usr/share/netfilter-persistent/plugins.d/40-geowall.
+#
+# netfilter-persistent has just replaced the filter table with the saved
+# rules. If they were saved while GeoWall was active, they hold a copy of its
+# chain that may be out of date: from another mode, or from before a
+# `geowall remove`. Put GeoWall's own rules back at once, before the network
+# is up, rather than waiting for geowall-late.service.
+case "$1" in
+    start|restart|reload|force-reload)
+        if [ -x /usr/local/bin/geowall ]; then
+            /usr/local/bin/geowall hooks || true
+        fi
+        ;;
+esac
+exit 0

@@ -1,0 +1,19 @@
+[Unit]
+Description=GeoWall: re-hook after the firewall services start, save counters at shutdown
+Documentation=https://github.com/effectsoft-labs/geowall
+# Started after these: netfilter-persistent replaces the whole filter table,
+# so the GeoWall chain and INPUT hook are re-created afterwards. Stopped
+# before them, so the counters are read while the rules still exist.
+# Not after docker.service: geowall-docker.service hooks Docker, and waiting
+# for Docker here would leave rules restored by netfilter-persistent in place.
+After=geowall.service ufw.service netfilter-persistent.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/geowall hooks
+ExecStop=/usr/local/bin/geowall stats --save
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

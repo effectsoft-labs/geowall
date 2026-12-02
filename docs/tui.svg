@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="737" height="588" viewBox="0 0 737 588">
+<rect width="100%" height="100%" rx="10" fill="#1e1e1e"/>
+<rect width="100%" height="32" rx="10" fill="#2d2d2d"/>
+<rect y="22" width="100%" height="10" fill="#2d2d2d"/>
+<circle cx="20" cy="16" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="16" r="6" fill="#febc2e"/>
+<circle cx="60" cy="16" r="6" fill="#28c840"/>
+<text x="368" y="20" fill="#9a9a9a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="middle">sudo geowall</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
+<rect x="16.0" y="40" width="75.6" height="19" fill="#d4d4d4" shape-rendering="crispEdges"/>
+<text x="16.0" y="54.1" fill="#1e1e1e" textLength="75.6" lengthAdjust="spacingAndGlyphs" font-weight="bold"> GeoWall </text>
+<rect x="91.6" y="40" width="621.6" height="19" fill="#d4d4d4" shape-rendering="crispEdges"/>
+<text x="91.6" y="54.1" fill="#1e1e1e" textLength="621.6" lengthAdjust="spacingAndGlyphs">                        Data: DB-IP   IPv6: on   Backend: auto (iptables) </text>
+<text x="16.0" y="73.1" fill="#d4d4d4" textLength="58.8" lengthAdjust="spacingAndGlyphs"> Mode: </text>
+<text x="74.8" y="73.1" fill="#8fd18f" textLength="243.6" lengthAdjust="spacingAndGlyphs" font-weight="bold">ALLOW ONLY selected countries</text>
+<text x="318.4" y="73.1" fill="#d4d4d4" textLength="403.2" lengthAdjust="spacingAndGlyphs">   51 selected                                  </text>
+<text x="24.4" y="111.1" fill="#56d4dd" textLength="168.0" lengthAdjust="spacingAndGlyphs" font-weight="bold">&gt; [ ] Africa  (0/58)</text>
+<text x="24.4" y="130.1" fill="#56d4dd" textLength="193.2" lengthAdjust="spacingAndGlyphs" font-weight="bold">&gt; [ ] Antarctica  (0/5)</text>
+<text x="24.4" y="149.1" fill="#56d4dd" textLength="151.2" lengthAdjust="spacingAndGlyphs" font-weight="bold">&gt; [ ] Asia  (0/53)</text>
+<text x="24.4" y="168.1" fill="#56d4dd" textLength="176.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">v [-] Europe  (51/53)</text>
+<text x="24.4" y="187.1" fill="#e5c07b" textLength="210.0" lengthAdjust="spacingAndGlyphs">    [x] AX  Aland Islands</text>
+<text x="24.4" y="206.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] AL  Albania</text>
+<text x="24.4" y="225.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] AD  Andorra</text>
+<text x="24.4" y="244.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] AT  Austria</text>
+<rect x="24.4" y="249" width="159.6" height="19" fill="#d4d4d4" shape-rendering="crispEdges"/>
+<text x="24.4" y="263.1" fill="#1e1e1e" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [ ] BY  Belarus</text>
+<text x="24.4" y="282.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] BE  Belgium</text>
+<text x="24.4" y="301.1" fill="#e5c07b" textLength="285.6" lengthAdjust="spacingAndGlyphs">    [x] BA  Bosnia and Herzegovina</text>
+<text x="24.4" y="320.1" fill="#e5c07b" textLength="168.0" lengthAdjust="spacingAndGlyphs">    [x] BG  Bulgaria</text>
+<text x="24.4" y="339.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] HR  Croatia</text>
+<text x="24.4" y="358.1" fill="#e5c07b" textLength="151.2" lengthAdjust="spacingAndGlyphs">    [x] CY  Cyprus</text>
+<text x="24.4" y="377.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] CZ  Czechia</text>
+<text x="24.4" y="396.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] DK  Denmark</text>
+<text x="24.4" y="415.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] EE  Estonia</text>
+<text x="24.4" y="434.1" fill="#e5c07b" textLength="210.0" lengthAdjust="spacingAndGlyphs">    [x] FO  Faroe Islands</text>
+<text x="24.4" y="453.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] FI  Finland</text>
+<text x="24.4" y="472.1" fill="#e5c07b" textLength="151.2" lengthAdjust="spacingAndGlyphs">    [x] FR  France</text>
+<text x="24.4" y="491.1" fill="#e5c07b" textLength="159.6" lengthAdjust="spacingAndGlyphs">    [x] DE  Germany</text>
+<text x="629.2" y="510.1" fill="#d4d4d4" textLength="75.6" lengthAdjust="spacingAndGlyphs" opacity="0.6">-- 35% --</text>
+<text x="24.4" y="529.1" fill="#d4d4d4" textLength="336.0" lengthAdjust="spacingAndGlyphs" font-weight="bold">Saved. Not active yet: press a to apply.</text>
+<text x="24.4" y="548.1" fill="#d4d4d4" textLength="646.8" lengthAdjust="spacingAndGlyphs" opacity="0.6">Space select  Enter/&lt;-/-&gt; open/close  / search  e expand all  c clear  q quit</text>
+<text x="24.4" y="567.1" fill="#d4d4d4" textLength="630.0" lengthAdjust="spacingAndGlyphs" opacity="0.6">m mode  d data  6 IPv6  b backend  t trusted  w whitelists  s save  a apply</text>
+</g></svg>
